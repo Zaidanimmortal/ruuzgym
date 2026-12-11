@@ -68,6 +68,9 @@ function renderProducts(filterCat){
 
     const card = document.createElement('div');
     card.className = `product-card${isFeatured?' featured':''}${isGreen?' green-card':''}`;
+    card.dataset.productId = String(p.id);
+    card.dataset.productName = p.name;
+    card.dataset.productCategory = p.cat;
     card.dataset.cat = p.cat;
     card.innerHTML = `
       <div class="product-num">${p.num}</div>
@@ -398,5 +401,4 @@ if(initialProduct) renderProductDetail(initialProduct);
   }
   launcher.addEventListener('click',()=>panel.classList.contains('open')?shut():open()); close.addEventListener('click',shut); document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open'))shut();});
 })();
-</script>
-</body></html>
+</script><script src="supabase-config.js"></script><script src="lead-tracking.js"></script></body></html>
